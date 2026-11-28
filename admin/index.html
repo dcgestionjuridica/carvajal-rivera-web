@@ -246,9 +246,9 @@ async function entrar(){
 /* ---------------- contenido ---------------- */
 const GRUPOS=[
   ["Datos generales",[["datos","Datos de contacto"]]],
-  ["Página",[["barra","Barra superior"],["menu_movil","Menú del celular"],["portada","Portada"],["atajos","Atajos de herramientas"],["nosotros","Quiénes somos y equipo"],["areas","Áreas del derecho"],["proceso","Cómo trabajamos"]]],
+  ["Página",[["barra","Barra superior"],["menu_movil","Menú del celular"],["portada","Portada"],["atajos","Atajos de herramientas"],["nosotros","Quiénes somos y equipo"],["galeria","Galería de fotos"],["areas","Áreas del derecho"],["proceso","Cómo trabajamos"]]],
   ["Herramientas",[["insolvencia","Calculadora de insolvencia"],["embargos","Calculadora de embargos"],["juego","Juego El Expediente"],["peticiones","Derechos de petición"],["cursos","Cursos"]]],
-  ["Clientes",[["resenas","Reseñas"],["contacto","Contacto"],["whatsapp","Chat de WhatsApp"],["modal_resena","Ventana para dejar reseña"],["pie","Pie de página"]]]
+  ["Clientes",[["aviso_dc","Aviso de DC Gestión Jurídica"],["resenas","Reseñas"],["contacto","Contacto"],["whatsapp","Chat de WhatsApp"],["modal_resena","Ventana para dejar reseña"],["pie","Pie de página"]]]
 ];
 const ICONOS={ins:"Insolvencia (barras)",fam:"Familia (personas)",civ:"Civil (balanza)",lab:"Laboral (maletín)",car:"Cartera (casa)",con:"Contrato (documento)",tra:"Tránsito (carro)",adm:"Administrativo (edificio)",pen2:"Pensiones (persona)",pen:"Penal (escudo)"};
 const DATOS_CAMPOS=[
@@ -412,8 +412,8 @@ function editorListas(sec){
   return h;
 }
 function mostrar(sec){
-  const intro={datos:"Teléfono, correo, dirección, horario y redes que usa toda la página.",resenas:"Apruebe las reseñas nuevas y edite los textos de la sección.",peticiones:"Suba, reemplace u oculte los modelos en Word de la biblioteca.",embargos:"Textos de la calculadora y el salario mínimo que usa."}[sec]||"Cambie los textos y las imágenes de esta sección.";
-  $("#vista").innerHTML=`<div class="cab"><div><h2>${titulo(sec)}</h2><p>${intro}</p></div><a class="btn btn-lin btn-peq" href="../#${{portada:"inicio",proceso:"areas",modal_resena:"resenas",whatsapp:"contacto",pie:"contacto",barra:"inicio",menu_movil:"inicio",atajos:"inicio",datos:"contacto"}[sec]||sec}" target="_blank" rel="noopener">Ver esta sección</a></div>`+editorListas(sec)+bloqueTextos(sec);
+  const intro={galeria:"Fotos y textos del carrusel. Cambie cada foto con el botón de imagen; las miniaturas se actualizan solas.",aviso_dc:"Textos, ícono y portada del aviso de DC Gestión Jurídica que aparece antes de Contacto.",datos:"Teléfono, correo, dirección, horario y redes que usa toda la página.",resenas:"Apruebe las reseñas nuevas y edite los textos de la sección.",peticiones:"Suba, reemplace u oculte los modelos en Word de la biblioteca.",embargos:"Textos de la calculadora y el salario mínimo que usa."}[sec]||"Cambie los textos y las imágenes de esta sección.";
+  $("#vista").innerHTML=`<div class="cab"><div><h2>${titulo(sec)}</h2><p>${intro}</p></div><a class="btn btn-lin btn-peq" href="../#${{aviso_dc:"contacto",portada:"inicio",proceso:"areas",modal_resena:"resenas",whatsapp:"contacto",pie:"contacto",barra:"inicio",menu_movil:"inicio",atajos:"inicio",datos:"contacto"}[sec]||sec}" target="_blank" rel="noopener">Ver esta sección</a></div>`+editorListas(sec)+bloqueTextos(sec);
 }
 
 /* ---- eventos del editor ---- */
