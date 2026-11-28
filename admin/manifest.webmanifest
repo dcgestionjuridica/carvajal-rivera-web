@@ -1,0 +1,15 @@
+{
+  "name": "Panel de la página · Carvajal & Rivera",
+  "short_name": "Panel C&R",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "../img/panel-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../img/panel-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../img/panel-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
