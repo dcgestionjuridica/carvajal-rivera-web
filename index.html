@@ -564,24 +564,53 @@ nav.menu .menu-mas .sub a.on::after{display:none}
 .vbox{position:relative;width:min(1100px,100%)}
 .vbox video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block;box-shadow:0 30px 80px rgba(0,0,0,.7)}
 .vx{position:absolute;top:-48px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid rgba(226,182,92,.5);background:#14171d;color:var(--gold2);font:600 1.4rem/1 var(--f-body);cursor:pointer}
+
+/* etiquetas semicuadradas en toda la página */
+.status,.badge,.chip,.tagr,.filt button,.qr a,.dcbox .chip{border-radius:8px!important}
+/* temas del formulario: cuadrícula ordenada, todas del mismo tamaño */
+.topics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.topics .chip{justify-content:center;height:44px;padding:0 10px;text-align:center;white-space:nowrap}
+#tiposEmb{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#tiposEmb .chip{justify-content:center;height:42px}
+/* contacto: las dos columnas terminan a la misma altura */
+.contact{align-items:stretch}
+form.card{display:flex!important;flex-direction:column}
+form.card label[for="fMsg"]{flex:1;display:flex;flex-direction:column}
+form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
+@media (max-width:560px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topics .chip:last-child:nth-child(odd){grid-column:1/-1}.topics .chip{white-space:normal;line-height:1.2}}
+
+/* tarjetas vecinas alineadas */
+.rule{align-content:start}
+.tool{grid-template-rows:auto auto 1fr auto}
+@media (min-width:1001px){.tool h3{min-height:2.4em}}
+@media (min-width:901px){.doc h3{min-height:2.4em}}
+
+/* misma curvatura en toda la página: tarjetas 14px, botones y etiquetas 8-10px */
+.photo,.person,.apanel,.calc,.slider,.rev,.mbox,form.card,.stage,.dcbox,.dcbox::before{border-radius:14px!important}
+.step .n,.sl-nav button.arr,.vx{border-radius:10px!important}
+.wiz button i,.checks i{border-radius:7px!important}
+.dots button{border-radius:3px!important}
+/* la frase que rota y su cursor siempre en el mismo renglón */
+.hero h1{max-width:none!important;white-space:nowrap;font-size:clamp(2.4rem,4.9vw,4.1rem)}
+@media (max-width:760px){.hero h1{font-size:clamp(2rem,9.2vw,2.6rem)!important}}
 </style>
 </head>
 <body>
 <div class="progress" id="prog"></div>
 <header class="top">
 <div class="wrap">
-<a class="brand" href="#inicio"><img alt="Carvajal &amp; Rivera Abogados Asociados" src="img/logo_oficial_dorado.png"/></a>
+<a class="brand" href="#inicio"><img alt="Carvajal &amp; Rivera Abogados Asociados" data-e="barra_12" src="img/logo_oficial_dorado.png"/></a>
 <nav aria-label="Secciones" class="menu">
-<a data-e="barra_04" href="#nosotros">Nosotros</a><a data-e="barra_05" href="#areas">Áreas</a><div class="menu-mas"><button type="button" class="mas" aria-expanded="false">Herramientas <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="sub"><a data-e="barra_06" href="#insolvencia">¿Aplico a insolvencia?</a><a data-e="barra_07" href="#embargos">Calculadora de embargos</a><a data-e="barra_09" href="#peticiones">Derechos de petición</a><a data-e="barra_90" href="#juego">Juego: El Expediente</a><a data-e="barra_10" href="#cursos">Cursos y diplomados</a></div></div><a href="#galeria">Galería</a><a data-e="barra_08" href="#resenas">Reseñas</a><a data-e="barra_11" href="#contacto">Contacto</a>
+<a data-e="barra_04" href="#nosotros">Nosotros</a><a data-e="barra_05" href="#areas">Áreas</a><div class="menu-mas"><button type="button" class="mas" aria-expanded="false"><span data-e="barra_13">Herramientas</span> <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="sub"><a data-e="barra_06" href="#insolvencia">¿Aplico a insolvencia?</a><a data-e="barra_07" href="#embargos">Calculadora de embargos</a><a data-e="barra_09" href="#peticiones">Derechos de petición</a><a data-e="barra_90" href="#juego">Juego: El Expediente</a><a data-e="barra_10" href="#cursos">Cursos y diplomados</a></div></div><a data-e="barra_14" href="#galeria">Galería</a><a data-e="barra_08" href="#resenas">Reseñas</a><a data-e="barra_11" href="#contacto">Contacto</a>
 </nav>
 <div class="status"><span class="dot" id="dot"></span><span id="estado">Hora de Colombia</span></div>
-<a class="cita" href="#contacto">Agendar una cita</a>
-<a class="llave" href="admin/" rel="nofollow" aria-label="Administración"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#e2b65c"/><stop offset="1" stop-color="#a77a2c"/></linearGradient></defs><circle cx="8" cy="8" r="4.6" fill="none" stroke="url(#kg)" stroke-width="2.4"/><path d="M11.4 11.4 20 20M16.2 16.2l2.4-2.4M18.4 18.4l2-2" fill="none" stroke="url(#kg)" stroke-width="2.4" stroke-linecap="round"/></svg><span class="tip">Administración</span></a>
+<a class="cita" data-e="barra_15" href="#contacto">Agendar una cita</a>
+<a class="llave" href="admin/" rel="nofollow" aria-label="Administración"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#e2b65c"/><stop offset="1" stop-color="#a77a2c"/></linearGradient></defs><circle cx="8" cy="8" r="4.6" fill="none" stroke="url(#kg)" stroke-width="2.4"/><path d="M11.4 11.4 20 20M16.2 16.2l2.4-2.4M18.4 18.4l2-2" fill="none" stroke="url(#kg)" stroke-width="2.4" stroke-linecap="round"/></svg><span class="tip" data-e="barra_16">Administración</span></a>
 <button aria-expanded="false" aria-label="Abrir menú" class="burger" id="burger"><span></span><span></span><span></span></button>
 </div>
 </header>
 <nav aria-label="Menú" class="drawer" id="drawer">
-<a data-e="menu_movil_01" href="#nosotros">Nosotros</a><a data-e="menu_movil_02" href="#areas">Áreas del derecho</a><a data-e="menu_movil_03" href="#insolvencia">¿Aplico a insolvencia?</a><a data-e="menu_movil_04" href="#embargos">Calculadora de embargos</a><a data-e="menu_movil_90" href="#juego">Juego: El Expediente</a><a href="#galeria">Galería</a><a data-e="menu_movil_05" href="#resenas">Reseñas</a><a data-e="menu_movil_06" href="#peticiones">Derechos de petición</a><a data-e="menu_movil_07" href="#cursos">Cursos y diplomados</a><a data-e="menu_movil_08" href="#contacto">Contacto</a>
+<a data-e="menu_movil_01" href="#nosotros">Nosotros</a><a data-e="menu_movil_02" href="#areas">Áreas del derecho</a><a data-e="menu_movil_03" href="#insolvencia">¿Aplico a insolvencia?</a><a data-e="menu_movil_04" href="#embargos">Calculadora de embargos</a><a data-e="menu_movil_90" href="#juego">Juego: El Expediente</a><a data-e="menu_movil_09" href="#galeria">Galería</a><a data-e="menu_movil_05" href="#resenas">Reseñas</a><a data-e="menu_movil_06" href="#peticiones">Derechos de petición</a><a data-e="menu_movil_07" href="#cursos">Cursos y diplomados</a><a data-e="menu_movil_08" href="#contacto">Contacto</a>
 <a href="admin/" rel="nofollow">Administración</a></nav>
 <main id="inicio">
 <!-- PORTADA -->
@@ -643,18 +672,18 @@ nav.menu .menu-mas .sub a.on::after{display:none}
 <!-- ÁREAS -->
 <section id="galeria" class="cine">
 <div class="wrap">
-<div class="g-head"><div><span class="eyebrow">Galería</span><h2>Conozca a quienes <em>lo acompañan</em></h2></div><div class="g-arr"><button type="button" id="gPrev" aria-label="Anterior">←</button><button type="button" id="gNext" aria-label="Siguiente">→</button></div></div>
+<div class="g-head"><div><span class="eyebrow" data-e="galeria_01">Galería</span><h2 data-e="galeria_02">Conozca a quienes <em>lo acompañan</em></h2></div><div class="g-arr"><button type="button" id="gPrev" aria-label="Anterior">←</button><button type="button" id="gNext" aria-label="Siguiente">→</button></div></div>
 <div class="stage" id="stage">
-<div class="slide on" data-i="0"><div class="bg" style="background-image:url(img/equipo_oficina.jpg)"></div><img src="img/equipo_oficina.jpg" alt=""><div class="txt"><small>01 / 04 · Nuestra oficina</small><h3>Lo recibimos <em>en Santa Marta</em></h3><p>Calle 29 #6B-10, barrio Taminaca 2. Un espacio tranquilo para contarnos su caso sin afán.</p><a class="btn gold" href="#contacto">Agendar una cita</a></div></div>
-<div class="slide" data-i="1"><div class="bg" style="background-image:url(img/equipo_estudio.jpg)"></div><img src="img/equipo_estudio.jpg" alt=""><div class="txt"><small>02 / 04 · Atención en persona</small><h3>Su caso, <em>cara a cara</em></h3><p>Atendemos cada caso nosotros mismos, con calma y en palabras claras.</p><a class="btn gold" href="#contacto">Agendar una cita</a></div></div>
-<div class="slide" data-i="2"><div class="bg" style="background-image:url(img/dario.jpg)"></div><img src="img/dario.jpg" alt=""><div class="txt"><small>03 / 04 · Socio fundador</small><h3>Darío <em>Carvajal</em></h3><p>Abogado. Lidera los casos de insolvencia, civil y administrativo, y la tecnología del despacho.</p><a class="btn gold" href="#contacto">Agendar una cita</a></div></div>
-<div class="slide" data-i="3"><div class="bg" style="background-image:url(img/mileidi.jpg)"></div><img src="img/mileidi.jpg" alt=""><div class="txt"><small>04 / 04 · Socia fundadora</small><h3>Mileidi <em>Rivera</em></h3><p>Abogada. Acompaña de cerca los casos de familia, laborales y la recuperación de cartera.</p><a class="btn gold" href="#contacto">Agendar una cita</a></div></div>
+<div class="slide on" data-i="0"><div class="bg" style="background-image:url(img/equipo_oficina.jpg)"></div><img data-e="galeria_03" src="img/equipo_oficina.jpg" alt=""><div class="txt"><small data-e="galeria_04">01 / 04 · Nuestra oficina</small><h3 data-e="galeria_05">Lo recibimos <em>en Santa Marta</em></h3><p data-e="galeria_06">Calle 29 #6B-10, barrio Taminaca 2. Un espacio tranquilo para contarnos su caso sin afán.</p><a class="btn gold" data-e="galeria_07" href="#contacto">Agendar una cita</a></div></div>
+<div class="slide" data-i="1"><div class="bg" style="background-image:url(img/equipo_estudio.jpg)"></div><img data-e="galeria_08" src="img/equipo_estudio.jpg" alt=""><div class="txt"><small data-e="galeria_09">02 / 04 · Atención en persona</small><h3 data-e="galeria_10">Su caso, <em>cara a cara</em></h3><p data-e="galeria_11">Atendemos cada caso nosotros mismos, con calma y en palabras claras.</p><a class="btn gold" data-e="galeria_12" href="#contacto">Agendar una cita</a></div></div>
+<div class="slide" data-i="2"><div class="bg" style="background-image:url(img/dario.jpg)"></div><img data-e="galeria_13" src="img/dario.jpg" alt=""><div class="txt"><small data-e="galeria_14">03 / 04 · Socio fundador</small><h3 data-e="galeria_15">Darío <em>Carvajal</em></h3><p data-e="galeria_16">Abogado. Lidera los casos de insolvencia, civil y administrativo, y la tecnología del despacho.</p><a class="btn gold" data-e="galeria_17" href="#contacto">Agendar una cita</a></div></div>
+<div class="slide" data-i="3"><div class="bg" style="background-image:url(img/mileidi.jpg)"></div><img data-e="galeria_18" src="img/mileidi.jpg" alt=""><div class="txt"><small data-e="galeria_19">04 / 04 · Socia fundadora</small><h3 data-e="galeria_20">Mileidi <em>Rivera</em></h3><p data-e="galeria_21">Abogada. Acompaña de cerca los casos de familia, laborales y la recuperación de cartera.</p><a class="btn gold" data-e="galeria_22" href="#contacto">Agendar una cita</a></div></div>
 </div>
 <div class="thumbs" id="thumbs">
-<button type="button" class="on"><img src="img/equipo_oficina.jpg" alt=""><span>Nuestra oficina</span><i></i></button>
-<button type="button"><img src="img/equipo_estudio.jpg" alt=""><span>Atención en persona</span><i></i></button>
-<button type="button"><img src="img/dario.jpg" alt=""><span>Darío Carvajal</span><i></i></button>
-<button type="button"><img src="img/mileidi.jpg" alt=""><span>Mileidi Rivera</span><i></i></button>
+<button type="button" class="on"><img src="img/equipo_oficina.jpg" alt=""><span data-e="galeria_23">Nuestra oficina</span><i></i></button>
+<button type="button"><img src="img/equipo_estudio.jpg" alt=""><span data-e="galeria_24">Atención en persona</span><i></i></button>
+<button type="button"><img src="img/dario.jpg" alt=""><span data-e="galeria_25">Darío Carvajal</span><i></i></button>
+<button type="button"><img src="img/mileidi.jpg" alt=""><span data-e="galeria_26">Mileidi Rivera</span><i></i></button>
 </div>
 </div>
 </section>
@@ -812,13 +841,13 @@ nav.menu .menu-mas .sub a.on::after{display:none}
 <!-- CONTACTO -->
 <section class="dcfranja"><div class="wrap"><div class="dcbox">
 <div class="dctxt">
-<span class="chip"><img src="img/icono_dc.png" alt="">Para abogados y despachos</span>
-<h2>El programa con el que trabajamos, <em>ahora para su despacho</em></h2>
-<p>En Carvajal &amp; Rivera usamos DC Gestión Jurídica todos los días. Revisa los estados de la Rama Judicial y le envía un solo correo cada noche con las novedades de sus procesos.</p>
-<div class="feat"><span>Vigilancia de sus procesos</span><span>Calendario de términos</span><span>Cartera y cobros</span><span>Doc Dai, asistente jurídica</span></div>
-<div class="acc"><a class="btn gold" href="https://dcgestionjuridica.github.io/dc-gestion-juridica-sitio/" target="_blank" rel="noopener">Ver planes y precios</a><button class="btn ghost2" type="button" data-video>▶ Ver el video (1 min)</button></div>
+<span class="chip"><img data-e="aviso_dc_01" src="img/icono_dc.png" alt=""><span data-e="aviso_dc_02">Para abogados y despachos</span></span>
+<h2 data-e="aviso_dc_03">El programa con el que trabajamos, <em>ahora para su despacho</em></h2>
+<p data-e="aviso_dc_04">En Carvajal &amp; Rivera usamos DC Gestión Jurídica todos los días. Revisa los estados de la Rama Judicial y le envía un solo correo cada noche con las novedades de sus procesos.</p>
+<div class="feat"><span data-e="aviso_dc_05">Vigilancia de sus procesos</span><span data-e="aviso_dc_06">Calendario de términos</span><span data-e="aviso_dc_07">Cartera y cobros</span><span data-e="aviso_dc_08">Doc Dai, asistente jurídica</span></div>
+<div class="acc"><a class="btn gold" data-e="aviso_dc_09" href="https://dcgestionjuridica.github.io/dc-gestion-juridica-sitio/" target="_blank" rel="noopener">Ver planes y precios</a><button class="btn ghost2" type="button" data-video data-e="aviso_dc_10">▶ Ver el video (1 min)</button></div>
 </div>
-<div class="dcvid" data-video role="button" tabindex="0" aria-label="Ver el video de DC Gestión Jurídica"><img src="img/dc_video_portada.jpg" alt="" loading="lazy"><span class="play"></span><span class="dur">1:00</span><span class="marca">DC Gestión Jurídica</span></div>
+<div class="dcvid" data-video role="button" tabindex="0" aria-label="Ver el video de DC Gestión Jurídica"><img data-e="aviso_dc_11" src="img/dc_video_portada.jpg" alt="" loading="lazy"><span class="play"></span><span class="dur">1:00</span><span class="marca" data-e="aviso_dc_12">DC Gestión Jurídica</span></div>
 </div></div></section>
 <div class="vmodal" id="vmodal" hidden><div class="vbox"><button type="button" class="vx" id="vx" aria-label="Cerrar">×</button><video id="vdc" controls playsinline preload="none" poster="img/dc_video_portada.jpg"><source src="video/anuncio_dc.mp4" type="video/mp4"></video></div></div>
 <section id="contacto" style="padding-top:0">
@@ -1143,7 +1172,7 @@ window.CR_INICIAR=function(L){
 </script>
 <script src="juego.js?v=20261116d"></script>
 <script>(function(){const sl=[...document.querySelectorAll('#stage .slide')],th=[...document.querySelectorAll('#thumbs button')];let i=0,t;const T=6000;
-function go(n){i=(n+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('on',k===i));th.forEach((e,k)=>{e.classList.toggle('on',k===i);const b=e.querySelector('i');b.style.animation='none';b.offsetWidth;b.style.animation=''});clearTimeout(t);t=setTimeout(()=>go(i+1),T)}
+function sync(){sl.forEach((e,k)=>{const im=e.querySelector('img');e.querySelector('.bg').style.backgroundImage='url("'+im.src+'")';const t=th[k]&&th[k].querySelector('img');if(t&&t.src!==im.src)t.src=im.src})}function go(n){sync();i=(n+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('on',k===i));th.forEach((e,k)=>{e.classList.toggle('on',k===i);const b=e.querySelector('i');b.style.animation='none';b.offsetWidth;b.style.animation=''});clearTimeout(t);t=setTimeout(()=>go(i+1),T)}
 th.forEach((e,k)=>e.onclick=()=>go(k));document.getElementById('gPrev').onclick=()=>go(i-1);document.getElementById('gNext').onclick=()=>go(i+1);
 const st=document.getElementById('stage');let x0=null;st.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});st.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null});
 window.__go=go;go(0);const vm=document.getElementById('vmodal'),v=document.getElementById('vdc');function abre(){vm.hidden=false;v.play().catch(()=>{})}function cierra(){v.pause();vm.hidden=true}document.querySelectorAll('[data-video]').forEach(e=>{e.addEventListener('click',abre);e.addEventListener('keydown',k=>{if(k.key==='Enter')abre()})});document.getElementById('vx').onclick=cierra;vm.addEventListener('click',e=>{if(e.target===vm)cierra()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!vm.hidden)cierra()});const mm=document.querySelector('.menu-mas'),mb=mm.querySelector('button');mb.onclick=e=>{e.stopPropagation();const o=!mm.classList.contains('open');mm.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};document.addEventListener('click',()=>{mm.classList.remove('open');mb.setAttribute('aria-expanded',false)});})();</script></body>
