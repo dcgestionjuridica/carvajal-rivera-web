@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Panel de la página · Carvajal &amp; Rivera</title>
-<link rel="icon" href="../favicon.ico" sizes="any">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" href="../img/panel-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/panel-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-title" content="Panel C&amp;R">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{
   --ink:#0e2140; --ink2:#132a4f; --ink3:#18335e; --line:#2a4573;
@@ -25,13 +29,54 @@ button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 a{color:var(--gold2)}
 
-#login{min-height:100vh;display:grid;place-items:center;padding:40px max(16px,env(safe-area-inset-left,0px));
-  background:radial-gradient(900px 500px at 80% -10%,var(--ink3),transparent 60%),var(--ink)}
-.card{width:100%;max-width:400px;background:var(--black2);border:1px solid var(--line);border-radius:12px;padding:32px 28px;display:grid;gap:18px}
-.marca{display:flex;align-items:center;gap:12px}
-.logo{flex:none;font:600 30px/1 var(--f-head);color:var(--gold2);letter-spacing:1px}
-.marca b{font:600 17px var(--f-head);display:block}
-.marca small{color:var(--mut);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+#login{position:relative;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.05fr 1fr;background:#0b0d12;overflow:hidden;isolation:isolate}
+#login .fondo{position:absolute;inset:0;z-index:-2;background:#0b0d12 url(../img/equipo_oficina_ancha.jpg) 22% center/cover no-repeat;animation:kb 22s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+#login::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,14,.78) 0%,rgba(8,10,14,.25) 26%,transparent 45%),linear-gradient(90deg,transparent 45%,rgba(8,10,14,.45) 100%),linear-gradient(180deg,transparent 70%,rgba(8,10,14,.6) 100%)}
+.lfoto{position:static;display:flex;align-items:flex-end;justify-content:center;min-height:100vh;min-height:100dvh}
+.lfoto img.f{display:none}
+.lfoto .txt{position:absolute;top:clamp(22px,4vh,40px);left:50%;transform:translateX(-50%);width:min(820px,92vw);z-index:2;color:#fff;text-align:center}
+.lfoto .txt img{width:min(360px,80%);filter:drop-shadow(0 4px 14px rgba(0,0,0,.8))}
+.lfoto .txt p{font:italic 600 clamp(1.15rem,1.9vw,1.55rem)/1.35 "Playfair Display",Georgia,serif;color:var(--gold2);margin:10px auto 0;max-width:none;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.lado{display:grid;place-items:center;padding:clamp(170px,20vh,200px) max(20px,env(safe-area-inset-left,0px)) 32px}
+.card{position:relative;width:100%;max-width:440px;background:linear-gradient(180deg,#fffdf8,#f6f0e3);color:#151821;border:1px solid rgba(201,162,77,.55);border-radius:14px;padding:74px 34px 30px;display:grid;gap:18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.75),0 0 0 6px rgba(255,253,248,.06)}
+.card .sello{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1a1e28,#07080b);border:3px solid #fffdf8;box-shadow:0 0 0 1px rgba(201,162,77,.7),0 12px 26px -8px rgba(0,0,0,.6);display:grid;place-items:center}
+.card .sello img{width:100px;height:100px;display:block}
+.marca{display:none}
+#login h1{font:800 clamp(1.7rem,2.4vw,2.05rem)/1.15 "Montserrat",sans-serif!important;letter-spacing:-.02em;color:#10131a}
+#login .card .nota{color:#5c606b;text-wrap:balance}
+#login .card label{color:#3d414b;font-weight:600}
+#login .ojo-w{position:relative}
+#login .ojo{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#6b6f79;cursor:pointer;padding:8px;border-radius:6px}
+#login .ojo svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+#login .in{height:50px;background:#fff;border:1px solid #ddd3bd;color:#151821;font-size:15.5px;padding:0 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#login .in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,77,.22)}
+#login .btn-oro{height:52px;font:700 15.5px "Montserrat",sans-serif;background:linear-gradient(180deg,#f0d38c,#c9a24d);color:#1b1407;box-shadow:0 10px 24px -12px rgba(150,110,30,.9)}
+#login .link{color:#8a6518;font-weight:600;text-align:center;text-wrap:balance}
+#login .eyb{display:flex;justify-content:center;align-items:center;gap:10px;font:700 11.5px/1 "Montserrat",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a7424}
+#login .eyb::before,#login .eyb::after{content:"";width:26px;height:1px;background:var(--gold)}
+#login .cab{text-align:center}
+#login .pie{text-align:center;border-top:1px solid #e6dcc6;padding-top:14px}
+#login .logo-m{display:none}
+#login .card .error{color:#a3352a;background:rgba(217,112,95,.12)}
+#login .card .ok{color:#4f5d1f;background:rgba(154,171,92,.18)}
+.lfoto .orn{display:none}
+.lfoto .frase{text-wrap:balance}
+/* MODELO A: firma entre los dos */
+#login[data-m=a]::before{background:linear-gradient(180deg,transparent 45%,rgba(8,10,14,.55) 70%,rgba(8,10,14,.9) 100%),linear-gradient(90deg,transparent 45%,rgba(8,10,14,.45) 100%)}
+#login[data-m=a] .lfoto{position:relative}
+#login[data-m=a] .lfoto .txt{top:auto;bottom:clamp(36px,8vh,80px);width:min(620px,94%)}
+#login[data-m=a] .lfoto .txt img{width:min(440px,92%)}
+#login[data-m=a] .lfoto .orn{display:block;width:180px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#login[data-m=a] .lfoto .frase{margin-top:14px;font-size:clamp(1.15rem,1.7vw,1.5rem)}
+#login[data-m=a] .lado{padding-top:48px}
+@media (max-width:860px){
+  #login{grid-template-columns:1fr}
+  .lfoto{display:none}
+  .lado{place-items:center;padding:70px 16px 32px}
+  .card{padding:66px 22px 24px}
+  .card .sello{width:98px;height:98px}.card .sello img{width:87px;height:87px}
+}
 label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
 .in{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--fg);font-size:14.5px}
 .in:focus{border-color:var(--gold);outline:none}
@@ -113,16 +158,21 @@ td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 <body>
 
 <!-- ===================== INGRESO ===================== -->
-<section id="login">
+<section id="login" data-m="a">
+  <div class="fondo" aria-hidden="true"></div>
+  <div class="lfoto" aria-hidden="true"><div class="txt"><img src="../img/logo_oficial_dorado.png" alt=""><i class="orn"></i><p class="frase">Desde aquí cambia todo lo que se ve en la página de la firma.</p></div></div>
+  <div class="lado">
   <form class="card" id="fLogin" autocomplete="on">
+    <div class="sello" aria-hidden="true"><img src="../img/sello_cr.png" alt=""></div>
     <div class="marca"><div class="logo">CR</div><div><b>Carvajal &amp; Rivera</b><small>Panel de la página</small></div></div>
     <div id="vIngreso" style="display:grid;gap:18px">
-      <div>
-        <h1 style="font-size:22px">Ingresar</h1>
+      <div class="cab">
+        <span class="eyb">Panel de administración</span>
+        <h1 style="margin-top:12px">Bienvenido de nuevo</h1>
         <p class="nota" style="font-size:14px;margin-top:4px">Solo las personas autorizadas pueden entrar a editar la página.</p>
       </div>
       <label for="correo">Correo<input class="in" id="correo" type="email" required autocomplete="username"></label>
-      <label for="clave">Contraseña<input class="in" id="clave" type="password" required autocomplete="current-password"></label>
+      <label for="clave">Contraseña<span class="ojo-w"><input class="in" id="clave" type="password" required autocomplete="current-password"><button type="button" class="ojo" id="verClave" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
       <button class="btn btn-oro" type="submit" id="bEntrar" style="justify-content:center">Entrar al panel</button>
       <button class="link" type="button" id="olvido">¿Olvidó su contraseña? Le enviamos un enlace al correo</button>
     </div>
@@ -136,8 +186,9 @@ td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
       <button class="btn btn-oro" type="button" id="bNueva" style="justify-content:center">Guardar contraseña y entrar</button>
     </div>
     <div id="msgLogin" hidden></div>
-    <p class="nota">La sesión se cierra sola al cerrar el navegador o tras 30 minutos sin uso.</p>
+    <p class="nota pie">La sesión se cierra sola al cerrar el navegador o tras 30 minutos sin uso.</p>
   </form>
+  </div>
 </section>
 
 <!-- ===================== PANEL ===================== -->
@@ -161,6 +212,8 @@ td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
+if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#verClave");if(!b)return;var i=document.getElementById("clave"),v=i.type==="password";i.type=v?"text":"password";b.setAttribute("aria-label",v?"Ocultar contraseña":"Mostrar contraseña");});
 (function(){
 "use strict";
 const SB="https://sivyucfhpqxhvaavfgpf.supabase.co"; // base propia de la página (cuenta de la firma, aparte de la app)
