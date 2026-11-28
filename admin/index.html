@@ -262,7 +262,9 @@ const DATOS_CAMPOS=[
   ["facebook","Enlace de Facebook","https://www.facebook.com/carvajalyrivera"],
   ["instagram","Enlace de Instagram","https://www.instagram.com/abg_carvajalyrivera"],
   ["tiktok","Enlace de TikTok (escriba - para ocultarlo)","https://www.tiktok.com/@abg_carvajalyrivera"],
-  ["youtube","Enlace de YouTube (escriba - para ocultarlo)","https://www.youtube.com/@abg_carvajalyrivera"]
+  ["youtube","Enlace de YouTube (escriba - para ocultarlo)","https://www.youtube.com/@abg_carvajalyrivera"],
+  ["enlace_planes","Enlace del botón «Ver planes y precios» (aviso de DC)","https://dcgestionjuridica.github.io/dc-gestion-juridica-sitio/"],
+  ["video_dc","Video del aviso de DC (dirección del archivo .mp4)","video/anuncio_dc.mp4"]
 ];
 let BASE={elementos:[],listas:{}};   // lo original de la página
 let GUARD={textos:{},imagenes:{},listas:{}}; // lo guardado en la base
@@ -283,7 +285,7 @@ async function leerBase(){
   const html=await (await fetch("../index.html",{cache:"no-store"})).text();
   const doc=new DOMParser().parseFromString(html,"text/html");
   BASE.elementos=[...doc.querySelectorAll("[data-e]")].map(el=>({k:el.getAttribute("data-e"),img:el.tagName==="IMG",
-    v:el.tagName==="IMG"?new URL(el.getAttribute("src"),new URL("../",location.href)).href:(el.hasAttribute("data-count")?el.getAttribute("data-count")+(el.getAttribute("data-suffix")||""):el.innerHTML.trim()),
+    v:(el.tagName==="INPUT"||el.tagName==="TEXTAREA")?(el.getAttribute("placeholder")||""):el.tagName==="IMG"?new URL(el.getAttribute("src"),new URL("../",location.href)).href:(el.hasAttribute("data-count")?el.getAttribute("data-count")+(el.getAttribute("data-suffix")||""):el.innerHTML.trim()),
     alt:el.getAttribute("alt")||""}));
   const js=[...doc.querySelectorAll("script:not([src])")].map(s=>s.textContent).join("\n");
   const m1=js.match(/mision:"<p>([\s\S]*?)<\/p>"/),m2=js.match(/vision:"<p>([\s\S]*?)<\/p>"/),sm=js.match(/\|\|(\d{6,8});\s*\/\/ salario/);
@@ -300,6 +302,7 @@ async function leerBase(){
     wa_respuestas:tras(js,"L.wa_respuestas:")||[],
     datos:Object.fromEntries(DATOS_CAMPOS.map(c=>[c[0],c[2]]))
   };
+  try{const tj=await (await fetch("../juego_casos.js",{cache:"no-store"})).text();BASE.listas.juego_casos=JSON.parse(tj.slice(tj.indexOf("= [")+2,tj.lastIndexOf("]")+1));}catch(_){BASE.listas.juego_casos=[];}
 }
 async function cargar(){
   $("#vista").innerHTML='<p class="cargando">Cargando el contenido de la página…</p>';
@@ -403,6 +406,33 @@ function editorListas(sec){
         ${d.oculto?'<span class="chip rechazada">Oculto en la página</span>':""}
         <div class="grid2"><label>Título${inp("documentos."+i+".t",d.t)}</label><label>Categoría${inp("documentos."+i+".c",d.c,"Salud")}</label></div><label>Descripción${area("documentos."+i+".d",d.d,2)}</label><label>Palabras para el buscador${inp("documentos."+i+".k",d.k,"eps salud cita")}</label><p class="nota" style="font-family:var(--f-mono);font-size:11.5px">${esc(String(d.f).split("/").pop())}</p></div>`).join("")}</div>`;
   }
+  if(sec==="juego"){
+    const cs=L("juego_casos")||[];
+    const sel=(id,val,ops)=>`<select class="in" data-l="${id}">${ops.map(o=>`<option value="${o[0]}" ${String(o[0])===String(val)?"selected":""}>${o[1]}</option>`).join("")}</select>`;
+    h+=`<div class="bloque"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>Casos del juego (${cs.length})</h3><button type="button" class="btn btn-oro btn-peq" data-acc="caso+">Agregar caso</button></div>
+    <p class="nota">Nivel básico usa los primeros 5 casos, intermedio los primeros 10 y experto hasta 20; el juego los muestra al azar. Marcas para los textos: <b>*negrita*</b>, {texto en rojo}, [evidencia] y [evidencia|Nombre de la evidencia clave]. Las evidencias clave son las que el jugador debe encontrar en las pistas.</p>
+    ${cs.map((c,i)=>`<details class="item"><summary class="fila" style="cursor:pointer"><b>${i+1}. ${esc(c.titulo||"Caso nuevo")}</b><span class="acc"><button type="button" class="btn btn-lin btn-peq" data-acc="caso^" data-i="${i}" ${i?"":"disabled"}>Subir</button><button type="button" class="btn btn-mal btn-peq" data-acc="caso-" data-i="${i}">Quitar</button></span></summary>
+      <div class="grid2"><label>Título${inp("juego_casos."+i+".titulo",c.titulo)}</label><label>Área (ej.: EMBARGOS)${inp("juego_casos."+i+".area",c.area)}</label><label>Ciudad${inp("juego_casos."+i+".lugar",c.lugar,"SANTA MARTA")}</label><label>Dificultad${sel("juego_casos."+i+".dificultad",c.dificultad,[[1,"★ Fácil"],[2,"★★ Media"],[3,"★★★ Difícil"]])}</label></div>
+      <label>Historia (deje una línea en blanco entre párrafos)${area("juego_casos."+i+".historia",c.historia,5)}</label>
+      <label>Pregunta${inp("juego_casos."+i+".pregunta",c.pregunta)}</label>
+      <label>Opción A${area("juego_casos."+i+".opcion_a",c.opcion_a,2)}</label><label>Opción B${area("juego_casos."+i+".opcion_b",c.opcion_b,2)}</label><label>Opción C${area("juego_casos."+i+".opcion_c",c.opcion_c,2)}</label>
+      <div class="grid2"><label>Respuesta correcta${sel("juego_casos."+i+".correcta",c.correcta,[["A","A"],["B","B"],["C","C"]])}</label></div>
+      <h3 style="margin-top:14px">Pistas</h3>
+      ${(c.pistas||[]).map((p,j)=>`<div class="item" style="background:transparent"><div class="fila"><b>Pista ${j+1}</b><button type="button" class="btn btn-mal btn-peq" data-acc="pista-" data-i="${i}" data-j="${j}">Quitar pista</button></div>
+        <div class="grid2"><label>Título${inp("juego_casos."+i+".pistas."+j+".titulo",p.titulo)}</label><label>Tipo${sel("juego_casos."+i+".pistas."+j+".tipo",p.tipo,[["documento","Documento"],["tabla","Tabla (una fila por línea: Dato | Valor)"],["mensaje","Mensaje de WhatsApp"]])}</label></div>
+        <label>Qué es (frase corta)${inp("juego_casos."+i+".pistas."+j+".descripcion",p.descripcion)}</label>
+        <label>Contenido${area("juego_casos."+i+".pistas."+j+".texto",p.texto,3)}</label>
+        <label>${p.tipo==="mensaje"?"Hora del mensaje":p.tipo==="documento"?"Sello (opcional)":"Nota (no se usa en tablas)"}${inp("juego_casos."+i+".pistas."+j+".extra",p.extra||"")}</label></div>`).join("")}
+      <button type="button" class="btn btn-lin btn-peq" data-acc="pista+" data-i="${i}">Agregar pista</button>
+      <h3 style="margin-top:14px">Solución</h3>
+      <label>Mensaje cuando acierta${inp("juego_casos."+i+".acierto",c.acierto)}</label>
+      <label>Explicación${area("juego_casos."+i+".explicacion",c.explicacion,3)}</label>
+      <label>Cálculo (opcional, una fila por línea: Concepto | Valor; los valores solo con números se muestran en pesos)${area("juego_casos."+i+".calculo",c.calculo,4)}</label>
+      <label>Qué puede hacer la persona${area("juego_casos."+i+".nota",c.nota,2)}</label>
+      <label>Fundamento legal${area("juego_casos."+i+".ley",c.ley,2)}</label>
+      <label>Mensaje de WhatsApp que se envía al consultar${area("juego_casos."+i+".whatsapp",c.whatsapp,2)}</label>
+    </details>`).join("")}</div>`;
+  }
   if(sec==="contacto"){
     h+=`<div class="bloque"><h3>Temas del formulario</h3><p class="nota">Uno por línea. Son los botones de «¿Sobre qué tema es su consulta?».</p>${area("temas",(L("temas")||[]).join("\n"),6)}</div>`;
   }
@@ -412,7 +442,7 @@ function editorListas(sec){
   return h;
 }
 function mostrar(sec){
-  const intro={galeria:"Fotos y textos del carrusel. Cambie cada foto con el botón de imagen; las miniaturas se actualizan solas.",aviso_dc:"Textos, ícono y portada del aviso de DC Gestión Jurídica que aparece antes de Contacto.",datos:"Teléfono, correo, dirección, horario y redes que usa toda la página.",resenas:"Apruebe las reseñas nuevas y edite los textos de la sección.",peticiones:"Suba, reemplace u oculte los modelos en Word de la biblioteca.",embargos:"Textos de la calculadora y el salario mínimo que usa."}[sec]||"Cambie los textos y las imágenes de esta sección.";
+  const intro={juego:"Textos de la franja del juego y todos sus casos: historia, pregunta, opciones, pistas y solución.",galeria:"Fotos y textos del carrusel. Cambie cada foto con el botón de imagen; las miniaturas se actualizan solas.",aviso_dc:"Textos, ícono y portada del aviso de DC Gestión Jurídica que aparece antes de Contacto.",datos:"Teléfono, correo, dirección, horario y redes que usa toda la página.",resenas:"Apruebe las reseñas nuevas y edite los textos de la sección.",peticiones:"Suba, reemplace u oculte los modelos en Word de la biblioteca.",embargos:"Textos de la calculadora y el salario mínimo que usa."}[sec]||"Cambie los textos y las imágenes de esta sección.";
   $("#vista").innerHTML=`<div class="cab"><div><h2>${titulo(sec)}</h2><p>${intro}</p></div><a class="btn btn-lin btn-peq" href="../#${{aviso_dc:"contacto",portada:"inicio",proceso:"areas",modal_resena:"resenas",whatsapp:"contacto",pie:"contacto",barra:"inicio",menu_movil:"inicio",atajos:"inicio",datos:"contacto"}[sec]||sec}" target="_blank" rel="noopener">Ver esta sección</a></div>`+editorListas(sec)+bloqueTextos(sec);
 }
 
@@ -429,6 +459,9 @@ v.addEventListener("input",e=>{
   if(k==="valores"||k==="wa_respuestas"){setLista(k,val.split("\n").map(s=>s.split("|").map(x=>x.trim())).filter(p=>p[0]).map(p=>[p[0],p.slice(1).join(" | ")||""]));return;}
   if(k==="smlmv"){setLista(k,Number(val.replace(/\D/g,""))||0);return;}
   if(!ruta.length){setLista(k,val);return;}
+  if(k==="juego_casos"){const arr=clon(lista(k)||[]),i=+ruta[0];if(ruta[1]==="pistas"){arr[i].pistas[+ruta[2]][ruta[3]]=val;}else arr[i][ruta[1]]=ruta[1]==="dificultad"?+val:val;setLista(k,arr);
+    if(ruta[1]==="titulo"){const b=e.target.closest("details")?.querySelector("summary b");if(b)b.textContent=(i+1)+". "+(val||"…");}
+    if(ruta[3]==="tipo"){const ab=[...v.querySelectorAll("details")].map(d=>d.open);mostrar(actual);[...v.querySelectorAll("details")].forEach((d,k)=>{if(ab[k])d.open=true});}return;}
   const arr=clon(lista(k)||[]),i=+ruta[0],campo=ruta[1];
   if(k==="areas"){arr[i][+campo]=campo==="3"?val.split("\n").map(s=>s.trim()).filter(Boolean):val;}
   else if(k==="resenas"&&campo==="e"){arr[i].e=Math.max(1,Math.min(5,+val||5));}
@@ -440,6 +473,7 @@ v.addEventListener("keydown",e=>{if(e.target.isContentEditable&&e.key==="Enter"&
 v.addEventListener("paste",e=>{if(e.target.closest&&e.target.closest("[contenteditable]")){e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text"));}});
 v.addEventListener("click",async e=>{
   const t=e.target.closest("button,[data-rest],[data-restimg]");if(!t)return;
+  if(t.closest("summary"))e.preventDefault();
   if(t.dataset.rest){delete EDIT.textos[t.dataset.rest];pintarCambios();mostrar(actual);return;}
   if(t.dataset.restimg){delete EDIT.imagenes[t.dataset.restimg];pintarCambios();mostrar(actual);return;}
   const acc=t.dataset.acc,i=+t.dataset.i;
@@ -447,6 +481,13 @@ v.addEventListener("click",async e=>{
     if(acc==="area+"){const a=clon(lista("areas"));a.push(["civ","Área nueva","",[]]);setLista("areas",a);}
     if(acc==="area-"){if(!confirmar(t,"¿Quitar esta área?"))return;const a=clon(lista("areas"));a.splice(i,1);setLista("areas",a);}
     if(acc==="area^"){const a=clon(lista("areas"));[a[i-1],a[i]]=[a[i],a[i-1]];setLista("areas",a);}
+    const abiertos=[...v.querySelectorAll("details[open]")].map(d=>[...v.querySelectorAll("details")].indexOf(d));
+    if(acc==="caso+"){const a=clon(lista("juego_casos"));a.push({titulo:"Caso nuevo",lugar:"SANTA MARTA",area:"",dificultad:2,historia:"",pregunta:"",opcion_a:"",opcion_b:"",opcion_c:"",correcta:"A",pistas:[{titulo:"",descripcion:"",tipo:"documento",texto:"",extra:""}],acierto:"¡Bien resuelto!",explicacion:"",calculo:"",nota:"",ley:"",whatsapp:"Hola, jugué El Expediente en su página y quisiera una asesoría."});setLista("juego_casos",a);abiertos.push(a.length-1);}
+    if(acc==="caso-"){if(!confirmar(t,"¿Quitar este caso?"))return;const a=clon(lista("juego_casos"));a.splice(i,1);setLista("juego_casos",a);}
+    if(acc==="caso^"){const a=clon(lista("juego_casos"));[a[i-1],a[i]]=[a[i],a[i-1]];setLista("juego_casos",a);}
+    if(acc==="pista+"){const a=clon(lista("juego_casos"));(a[i].pistas=a[i].pistas||[]).push({titulo:"",descripcion:"",tipo:"documento",texto:"",extra:""});setLista("juego_casos",a);}
+    if(acc==="pista-"){if(!confirmar(t,"¿Quitar esta pista?"))return;const a=clon(lista("juego_casos"));a[i].pistas.splice(+t.dataset.j,1);setLista("juego_casos",a);}
+    if(acc.startsWith("caso")||acc.startsWith("pista")){mostrar(actual);[...v.querySelectorAll("details")].forEach((d,k)=>{if(abiertos.includes(k)||((acc==="pista+"||acc==="pista-")&&k===i))d.open=true});return;}
     if(acc==="res+"){const a=clon(lista("resenas"));a.push({n:"",f:"",t:"",x:"",e:5});setLista("resenas",a);}
     if(acc==="res-"){if(!confirmar(t,"¿Quitar?"))return;const a=clon(lista("resenas"));a.splice(i,1);setLista("resenas",a);}
     if(acc==="doc~"){const a=clon(lista("documentos"));a[i].oculto=!a[i].oculto;setLista("documentos",a);}

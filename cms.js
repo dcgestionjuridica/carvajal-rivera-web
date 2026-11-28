@@ -35,6 +35,7 @@
     document.querySelectorAll("[data-e]").forEach(function (el) {
       var k = el.getAttribute("data-e");
       if (el.tagName === "IMG") { if (im[k]) el.src = im[k]; return; }
+      if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") { if (tx[k] != null) el.setAttribute("placeholder", String(tx[k]).replace(/<[^>]*>/g, "")); return; }
       if (!el.hasAttribute("data-orig")) el.setAttribute("data-orig", el.innerHTML);
       if (tx[k] == null) {
         var o = el.getAttribute("data-orig"), h = o;
@@ -49,6 +50,8 @@
       }
       el.innerHTML = tx[k];
     });
+    if (d.enlace_planes) { var bp = document.querySelector(".dcbox .acc a.btn"); if (bp) bp.href = d.enlace_planes; }
+    if (d.video_dc) { var vs = document.querySelector("#vdc source"), vv = document.getElementById("vdc"); if (vs && vs.getAttribute("src") !== d.video_dc) { vs.setAttribute("src", d.video_dc); vv.load(); } }
     var cps = document.querySelectorAll(".cp");
     if (d.direccion_completa && cps[0]) cps[0].setAttribute("data-copy", d.direccion_completa);
     if (d.whatsapp && cps[1]) cps[1].setAttribute("data-copy", String(d.whatsapp).replace(/\D/g, ""));

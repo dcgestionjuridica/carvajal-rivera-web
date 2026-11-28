@@ -765,7 +765,7 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <button aria-pressed="false" class="chip" data-e="embargos_18" data-t="alim" type="button">Cuota de alimentos</button>
 </div>
 </div>
-<label for="saldoEmb">¿Cuánto debe en total?<input id="saldoEmb" inputmode="numeric" value="$ 17.000.000"/></label>
+<label for="saldoEmb"><span data-e="embargos_91">¿Cuánto debe en total?</span><input id="saldoEmb" inputmode="numeric" value="$ 17.000.000"/></label>
 </div>
 <div aria-live="polite" class="emb-out" id="outEmb"></div>
 </div>
@@ -813,7 +813,7 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <div class="wrap">
 <div class="sec-head reveal"><span class="eyebrow" data-e="peticiones_01">Biblioteca gratuita</span><h2 data-e="peticiones_02">Modelos de derecho de petición</h2><p class="lead" data-e="peticiones_03">Todos tenemos derecho a pedir y a recibir respuesta (art. 23 de la Constitución). La entidad debe contestarle dentro de los 15 días hábiles siguientes (Ley 1755 de 2015). Descargue el modelo, llénelo con sus datos y radíquelo.</p></div>
 <div class="libbar reveal">
-<div class="search"><svg viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="Buscar modelo" id="q" placeholder="Buscar: EPS, colegio, comparendo…"/></div>
+<div class="search"><svg viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="Buscar modelo" data-e="peticiones_04" id="q" placeholder="Buscar: EPS, colegio, comparendo…"/></div>
 <div class="filt" id="filt"><button aria-pressed="true" data-c="todos" type="button">Todos</button><button aria-pressed="false" data-c="Salud" type="button">Salud</button><button aria-pressed="false" data-c="Educación" type="button">Educación</button><button aria-pressed="false" data-c="Tránsito" type="button">Tránsito</button></div>
 </div>
 <div class="lib" id="lib"></div>
@@ -827,7 +827,7 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <span class="eyebrow" data-e="cursos_02">Cursos y diplomados</span>
 <h2 data-e="cursos_03">Muy pronto: aprenda con nosotros</h2>
 <p class="lead" data-e="cursos_04">Estamos preparando cursos y diplomados prácticos para abogados, estudiantes y personas que quieren entender sus derechos. Déjenos su correo y le avisamos cuando abramos inscripciones.</p>
-<form class="wait" id="waitForm"><label class="consent" style="flex-basis:100%;order:3"><input required="" type="checkbox"/><span data-e="cursos_05">Acepto que usen mi correo solo para avisarme de los cursos (<a href="politica-datos.html" target="_blank">política de datos</a>).</span></label><input aria-label="Correo para avisos" id="wEmail" placeholder="Su correo electrónico" required="" type="email"/><button class="btn ink" data-e="cursos_06" type="submit">Avísenme</button></form>
+<form class="wait" id="waitForm"><label class="consent" style="flex-basis:100%;order:3"><input required="" type="checkbox"/><span data-e="cursos_05">Acepto que usen mi correo solo para avisarme de los cursos (<a href="politica-datos.html" target="_blank">política de datos</a>).</span></label><input data-e="cursos_19" aria-label="Correo para avisos" id="wEmail" placeholder="Su correo electrónico" required="" type="email"/><button class="btn ink" data-e="cursos_06" type="submit">Avísenme</button></form>
 <p class="note" hidden="" id="waitOk" role="status"></p>
 </div>
 <div class="courses reveal">
@@ -874,11 +874,11 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
         <div class="topics chips" id="topics"></div>
 </div>
 <div class="row2">
-<label for="fNombre">Nombre completo<input autocomplete="name" id="fNombre" required=""/></label>
-<label for="fTel">Celular<input autocomplete="tel" id="fTel" inputmode="tel"/></label>
+<label for="fNombre"><span data-e="contacto_15">Nombre completo</span><input autocomplete="name" id="fNombre" required=""/></label>
+<label for="fTel"><span data-e="contacto_16">Celular</span><input autocomplete="tel" id="fTel" inputmode="tel"/></label>
 </div>
-<label for="fCorreo">Correo electrónico<input autocomplete="email" id="fCorreo" required="" type="email"/></label>
-<label for="fMsg">Cuéntenos brevemente qué pasó<textarea id="fMsg" maxlength="1200" rows="4"></textarea><span class="note" id="cnt">0 / 1200</span></label>
+<label for="fCorreo"><span data-e="contacto_17">Correo electrónico</span><input autocomplete="email" id="fCorreo" required="" type="email"/></label>
+<label for="fMsg"><span data-e="contacto_18">Cuéntenos brevemente qué pasó</span><textarea id="fMsg" maxlength="1200" rows="4"></textarea><span class="note" id="cnt">0 / 1200</span></label>
 <label class="consent"><input id="fOk" required="" type="checkbox"/><span data-e="contacto_13">Autorizo a Carvajal &amp; Rivera Abogados Asociados a usar mis datos solo para responder esta consulta, según la Ley 1581 de 2012. Puedo pedir que los corrijan o borren cuando quiera. <a href="politica-datos.html" target="_blank">Ver política de tratamiento de datos</a>.</span></label>
 <button class="btn ink" data-e="contacto_14" type="submit">Enviar mi consulta</button>
 <div class="sent" hidden="" id="sent" role="status"></div>
@@ -899,9 +899,9 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <form class="mbox" id="revForm">
 <div class="mhead"><h3 data-e="modal_resena_01">Cuéntenos cómo le fue</h3><button aria-label="Cerrar" class="x" id="closeRev" type="button">×</button></div>
 <div class="lbl"><span data-e="modal_resena_03">Su calificación</span><div class="pick" id="pick"></div></div>
-<label for="rNombre">Su nombre (así aparecerá)<input id="rNombre" placeholder="Ej.: Juan B." required=""/></label>
-<label for="rTema">¿Qué le ayudamos a resolver?<select id="rTema"><option>Insolvencia</option><option>Familia</option><option>Civil</option><option>Laboral</option><option>Tránsito</option><option>Pensiones</option><option>Penal</option><option>Recuperación de cartera</option><option>Otro</option></select></label>
-<label for="rTxt">Su opinión<textarea id="rTxt" maxlength="600" required="" rows="4"></textarea></label>
+<label for="rNombre"><span data-e="modal_resena_06">Su nombre (así aparecerá)</span><input data-e="modal_resena_07" id="rNombre" placeholder="Ej.: Juan B." required=""/></label>
+<label for="rTema"><span data-e="modal_resena_08">¿Qué le ayudamos a resolver?</span><select id="rTema"><option>Insolvencia</option><option>Familia</option><option>Civil</option><option>Laboral</option><option>Tránsito</option><option>Pensiones</option><option>Penal</option><option>Recuperación de cartera</option><option>Otro</option></select></label>
+<label for="rTxt"><span data-e="modal_resena_09">Su opinión</span><textarea id="rTxt" maxlength="600" required="" rows="4"></textarea></label>
 <label class="consent"><input required="" type="checkbox"/><span data-e="modal_resena_04">Autorizo que publiquen mi nombre y mi opinión en esta página, según la <a href="politica-datos.html" target="_blank">política de datos</a>. No incluyan datos de mi proceso.</span></label>
 <button class="btn gold" data-e="modal_resena_05" type="submit">Enviar reseña</button>
 <div class="sent" hidden="" id="revOk" role="status"></div>
@@ -914,9 +914,10 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <div class="waf" data-e="whatsapp_03">Le responde una persona de nuestro equipo · 314 613 1086</div>
 </div>
 <button aria-label="Escríbanos por WhatsApp" class="wa" id="waBtn"><span class="n">1</span><svg viewbox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"></path></svg></button>
-<script src="cms.js?v=20261116c"></script>
+<script src="cms.js?v=20261128"></script>
 <script>
 window.CR_INICIAR=function(L){
+  if(L&&Array.isArray(L.juego_casos)&&L.juego_casos.length)window.CR_JUEGO_CASOS=L.juego_casos;
   L=L||{};const DT=L.datos||{};
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const TZ="America/Bogota", WA="57"+String(DT.whatsapp||"3146131086").replace(/\D/g,"").slice(-10);
@@ -1170,7 +1171,8 @@ window.CR_INICIAR=function(L){
   try{(window.CR_CARGAR?window.CR_CARGAR():Promise.resolve({})).then(ir,()=>ir({}))}catch(_){ir({})}
   setTimeout(()=>ir({}),4000);})();
 </script>
-<script src="juego.js?v=20261116d"></script>
+<script src="juego_casos.js?v=20261128"></script>
+<script src="juego.js?v=20261128"></script>
 <script>(function(){const sl=[...document.querySelectorAll('#stage .slide')],th=[...document.querySelectorAll('#thumbs button')];let i=0,t;const T=6000;
 function sync(){sl.forEach((e,k)=>{const im=e.querySelector('img');e.querySelector('.bg').style.backgroundImage='url("'+im.src+'")';const t=th[k]&&th[k].querySelector('img');if(t&&t.src!==im.src)t.src=im.src})}function go(n){sync();i=(n+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('on',k===i));th.forEach((e,k)=>{e.classList.toggle('on',k===i);const b=e.querySelector('i');b.style.animation='none';b.offsetWidth;b.style.animation=''});clearTimeout(t);t=setTimeout(()=>go(i+1),T)}
 th.forEach((e,k)=>e.onclick=()=>go(k));document.getElementById('gPrev').onclick=()=>go(i-1);document.getElementById('gNext').onclick=()=>go(i+1);
