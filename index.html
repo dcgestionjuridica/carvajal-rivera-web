@@ -626,8 +626,8 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <a class="btn ghost" data-e="portada_06" href="#insolvencia">¿Aplico a insolvencia?</a>
 </div>
 <div class="stats">
-<div><b data-count="10" data-e="portada_07" data-suffix="+">0</b><span data-e="portada_08">años de experiencia</span></div>
-<div><b data-count="10" data-e="portada_09">0</b><span data-e="portada_10">áreas del derecho</span></div>
+<div><b data-count="10" data-e="portada_07" data-suffix="+">10+</b><span data-e="portada_08">años de experiencia</span></div>
+<div><b data-count="10" data-e="portada_09">10</b><span data-e="portada_10">áreas del derecho</span></div>
 <div><b data-e="portada_11">5,0</b><span data-e="portada_12">calificación de nuestros clientes</span></div>
 </div>
 </div>
@@ -713,7 +713,7 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <div class="wrap">
 <div class="sec-head reveal"><span class="eyebrow" data-e="insolvencia_01">Insolvencia de persona natural no comerciante</span><h2 data-e="insolvencia_02">¿Puede usted acogerse al régimen de insolvencia?</h2><p class="lead" data-e="insolvencia_03">En tres pasos revisamos los requisitos de la Ley 2445 de 2025 con la información que usted nos dé. Lo que escriba se queda en su equipo: no lo guardamos ni lo enviamos.</p></div>
 <div class="calc reveal">
-<div class="calc-top"><span><span data-e="insolvencia_06">Fecha de revisión:</span> <b id="hoyIns">—</b> <span data-e="insolvencia_07">(hora de Colombia)</span></span><span class="example" data-e="insolvencia_08">Ejemplo: cambie los datos por los suyos</span></div>
+<div class="calc-top"><span><span data-e="insolvencia_06">Fecha de revisión:</span> <b id="hoyIns">hoy</b> <span data-e="insolvencia_07">(hora de Colombia)</span></span><span class="example" data-e="insolvencia_08">Ejemplo: cambie los datos por los suyos</span></div>
 <div class="wiz" id="wiz">
 <button aria-current="step" data-s="0" type="button"><i>1</i><span data-e="insolvencia_09">Su situación</span></button>
 <button data-s="1" type="button"><i>2</i><span data-e="insolvencia_10">Sus deudas</span></button>
@@ -970,7 +970,7 @@ window.CR_INICIAR=function(L){
 
   /* ---- contadores */
   const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.count,suf=el.dataset.suffix||"";let t0=null;const step=ts=>{t0=t0||ts;const p=Math.min(1,(ts-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p===1?suf:"");if(p<1)requestAnimationFrame(step)};reduce?el.textContent=n+suf:requestAnimationFrame(step);co.unobserve(el)}),{threshold:.5});
-  $$("[data-count]").forEach(el=>co.observe(el));
+  $$("[data-count]").forEach(el=>{if(!reduce)el.textContent="0";co.observe(el)});
 
   /* ---- foto con inclinación 3D */
   (function(){const ph=$("#photo");if(reduce||matchMedia("(hover: none)").matches)return;ph.addEventListener("pointermove",e=>{const r=ph.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;ph.style.transform=`rotateY(${(px-.5)*8}deg) rotateX(${(.5-py)*8}deg)`;ph.style.setProperty("--mx",px*100+"%");ph.style.setProperty("--my",py*100+"%")});ph.addEventListener("pointerleave",()=>ph.style.transform="");})();
