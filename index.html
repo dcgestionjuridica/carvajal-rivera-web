@@ -437,7 +437,23 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line-k);padding-top:18
 .waf{padding:10px 12px;background:#f0f2f5;font-size:.74rem;color:#667;text-align:center}
 section[id]{scroll-margin-top:72px}
 </style>
-<style id="propuesta">:root{--f-head:"Montserrat","Segoe UI",system-ui,sans-serif;--f-mono:"Montserrat","Segoe UI",system-ui,sans-serif;--f-it:"Playfair Display",Georgia,serif}
+<style id="propuesta">
+/* ---- lo que nos hace distintos */
+.distinto{background:radial-gradient(900px 420px at 85% 0%,#1b3a6b 0,transparent 60%),linear-gradient(180deg,#0b1a33,var(--ink));color:#fff;margin-top:clamp(56px,7vw,88px)}
+.distinto .sec-head{text-align:center;justify-items:center;margin-bottom:44px}
+.distinto .eyebrow{color:var(--gold2)}
+.distinto h2{color:#fff;max-width:22ch}
+.distinto .lead{color:#c9d3e6;max-width:60ch}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dcard{position:relative;display:flex;flex-direction:column;gap:12px;padding:30px 24px 26px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(201,162,77,.28);min-height:100%}
+.dcard::before{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.dcard .num{font:italic 700 2.6rem/1 "Playfair Display",Georgia,serif;background:linear-gradient(180deg,#f3d98f,#b8892f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dcard h3{font-family:var(--f-head);font-weight:700;font-size:1.18rem;line-height:1.25;color:#fff;min-height:2.5em}
+.dcard p{color:#c3cde0;font-size:.97rem;line-height:1.55;margin:0}
+.dcard .prueba{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font:600 .78rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}
+@media (max-width:1000px){.dgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.dgrid{grid-template-columns:1fr}.dcard h3{min-height:0}}
+:root{--f-head:"Montserrat","Segoe UI",system-ui,sans-serif;--f-mono:"Montserrat","Segoe UI",system-ui,sans-serif;--f-it:"Playfair Display",Georgia,serif}
 body{font-weight:500}
 h1,h2,h3{font-weight:800!important}
 h2{letter-spacing:-.03em}
@@ -620,7 +636,7 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <div class="copy">
 <span class="eyebrow" data-e="portada_01">Santa Marta · Consultores jurídicos</span>
 <h1><span data-e="portada_03">Protegemos</span><br/><span class="rot" id="rot">su familia</span><span class="rot"><span class="c"></span></span></h1>
-<p class="lead" data-e="portada_04">Servirle es nuestra vocación; proteger sus derechos, nuestro compromiso. Somos Darío Carvajal y Mileidi Rivera, y atendemos cada caso nosotros mismos, con calma y en palabras claras.</p>
+<p class="lead" data-e="portada_04">Firma de abogados en Santa Marta con más de 10 años de ejercicio. Cada caso es atendido directamente por sus socios, con rigor técnico, transparencia y acompañamiento hasta su resolución.</p>
 <div class="cta">
 <a class="btn gold" data-e="portada_05" href="#contacto">Agendar una cita</a>
 <a class="btn ghost" data-e="portada_06" href="#insolvencia">¿Aplico a insolvencia?</a>
@@ -649,6 +665,17 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 </div>
 </div>
 <!-- NOSOTROS -->
+<section class="distinto" id="distinto">
+<div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow" data-e="distinto_01">Lo que nos hace distintos</span><h2 data-e="distinto_02">Cuatro razones para confiarnos su caso</h2><p class="lead" data-e="distinto_03">No le prometemos ganar: le prometemos trabajar así, de principio a fin.</p></div>
+<div class="dgrid">
+<div class="dcard reveal"><span class="num">01</span><h3 data-e="distinto_04">Habla siempre con sus abogados</h3><p data-e="distinto_05">Darío Carvajal y Mileidi Rivera atienden su caso en persona. Sin intermediarios: quien lo escucha es quien lleva su proceso.</p><span class="prueba" data-e="distinto_06">Los socios, siempre</span></div>
+<div class="dcard reveal"><span class="num">02</span><h3 data-e="distinto_07">Se orienta gratis antes de venir</h3><p data-e="distinto_08">Revise si aplica a insolvencia, calcule cuánto le pueden embargar o descargue un modelo de petición. Todo en esta página, sin costo.</p><span class="prueba" data-e="distinto_09">Herramientas gratuitas</span></div>
+<div class="dcard reveal"><span class="num">03</span><h3 data-e="distinto_10">Sigue su proceso desde el celular</h3><p data-e="distinto_11">Revisamos cada día los estados de la Rama Judicial. Si usted lo desea, descarga «Mi Proceso C&amp;R» y ve cómo va su caso sin tener que llamar.</p><span class="prueba" data-e="distinto_12">Mi Proceso C&amp;R</span></div>
+<div class="dcard reveal"><span class="num">04</span><h3 data-e="distinto_13">Le decimos la verdad desde el primer día</h3><p data-e="distinto_14">Si su caso tiene pocas posibilidades, se lo decimos con franqueza antes de empezar. Y si las tiene, le explicamos cómo en palabras claras.</p><span class="prueba" data-e="distinto_15">Franqueza primero</span></div>
+</div>
+</div>
+</section>
 <section id="nosotros">
 <div class="wrap about">
 <div class="text reveal">
@@ -703,7 +730,7 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <div class="steps reveal">
 <div class="step"><span class="n" data-e="proceso_03">1</span><h3 data-e="proceso_04">Nos cuenta qué pasó</h3><p data-e="proceso_05">Por WhatsApp, en la oficina o con el formulario. Lo escuchamos sin afán.</p></div>
 <div class="step"><span class="n" data-e="proceso_06">2</span><h3 data-e="proceso_07">Revisamos sus documentos</h3><p data-e="proceso_08">Estudiamos su caso y le decimos con claridad qué opciones tiene.</p></div>
-<div class="step"><span class="n" data-e="proceso_09">3</span><h3 data-e="proceso_10">Le proponemos un plan</h3><p data-e="proceso_11">Con los pasos, los tiempos y los costos por escrito, antes de empezar.</p></div>
+<div class="step"><span class="n" data-e="proceso_09">3</span><h3 data-e="proceso_10">Le proponemos un plan</h3><p data-e="proceso_11">Con los pasos y los tiempos claros, antes de empezar.</p></div>
 <div class="step"><span class="n" data-e="proceso_12">4</span><h3 data-e="proceso_13">Lo acompañamos hasta el final</h3><p data-e="proceso_14">Le avisamos de cada novedad de su proceso para que nunca esté a ciegas.</p></div>
 </div>
 </div>
