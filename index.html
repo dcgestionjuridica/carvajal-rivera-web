@@ -586,6 +586,7 @@ nav.menu .menu-mas .sub a.on::after{display:none}
 /* temas del formulario: cuadrícula ordenada, todas del mismo tamaño */
 .topics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .topics .chip{justify-content:center;height:44px;padding:0 10px;text-align:center;white-space:nowrap}
+.topics .chip:last-child:nth-child(3n+2){grid-column:span 2}
 #tiposEmb{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 #tiposEmb .chip{justify-content:center;height:42px}
 /* contacto: las dos columnas terminan a la misma altura */
@@ -701,10 +702,10 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <div class="wrap">
 <div class="g-head"><div><span class="eyebrow" data-e="galeria_01">Galería</span><h2 data-e="galeria_02">Conozca a quienes <em>lo acompañan</em></h2></div><div class="g-arr"><button type="button" id="gPrev" aria-label="Anterior">←</button><button type="button" id="gNext" aria-label="Siguiente">→</button></div></div>
 <div class="stage" id="stage">
-<div class="slide on" data-i="0"><div class="bg" style="background-image:url(img/equipo_oficina.jpg)"></div><img data-e="galeria_03" src="img/equipo_oficina.jpg" alt=""><div class="txt"><small data-e="galeria_04">01 / 04 · Nuestra oficina</small><h3 data-e="galeria_05">Lo recibimos <em>en Santa Marta</em></h3><p data-e="galeria_06">Calle 29 #6B-10, barrio Taminaca 2. Un espacio tranquilo para contarnos su caso sin afán.</p><a class="btn gold" data-e="galeria_07" href="#contacto">Agendar una cita</a></div></div>
+<div class="slide on" data-i="0"><div class="bg" style="background-image:url(img/equipo_oficina.jpg)"></div><img data-e="galeria_03" src="img/equipo_oficina.jpg" alt=""><div class="txt"><small data-e="galeria_04">01 / 04 · Nuestra oficina</small><h3 data-e="galeria_05">Lo recibimos <em>en Santa Marta</em></h3><p data-e="galeria_06">Calle 29 #6B-10, barrio Taminaca 2. Un espacio tranquilo para contarnos su caso sin afán.</p><a class="btn gold" data-e="galeria_07" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%2029%20%236B-10%2C%20Taminaca%202%2C%20Santa%20Marta%2C%20Colombia" target="_blank" rel="noopener">Cómo llegar ↗</a></div></div>
 <div class="slide" data-i="1"><div class="bg" style="background-image:url(img/equipo_estudio.jpg)"></div><img data-e="galeria_08" src="img/equipo_estudio.jpg" alt=""><div class="txt"><small data-e="galeria_09">02 / 04 · Atención en persona</small><h3 data-e="galeria_10">Su caso, <em>cara a cara</em></h3><p data-e="galeria_11">Atendemos cada caso nosotros mismos, con calma y en palabras claras.</p><a class="btn gold" data-e="galeria_12" href="#contacto">Agendar una cita</a></div></div>
-<div class="slide" data-i="2"><div class="bg" style="background-image:url(img/dario.jpg)"></div><img data-e="galeria_13" src="img/dario.jpg" alt=""><div class="txt"><small data-e="galeria_14">03 / 04 · Socio fundador</small><h3 data-e="galeria_15">Darío <em>Carvajal</em></h3><p data-e="galeria_16">Abogado. Lidera los casos de insolvencia, civil y administrativo, y la tecnología del despacho.</p><a class="btn gold" data-e="galeria_17" href="#contacto">Agendar una cita</a></div></div>
-<div class="slide" data-i="3"><div class="bg" style="background-image:url(img/mileidi.jpg)"></div><img data-e="galeria_18" src="img/mileidi.jpg" alt=""><div class="txt"><small data-e="galeria_19">04 / 04 · Socia fundadora</small><h3 data-e="galeria_20">Mileidi <em>Rivera</em></h3><p data-e="galeria_21">Abogada. Acompaña de cerca los casos de familia, laborales y la recuperación de cartera.</p><a class="btn gold" data-e="galeria_22" href="#contacto">Agendar una cita</a></div></div>
+<div class="slide" data-i="2"><div class="bg" style="background-image:url(img/dario.jpg)"></div><img data-e="galeria_13" src="img/dario.jpg" alt=""><div class="txt"><small data-e="galeria_14">03 / 04 · Socio fundador</small><h3 data-e="galeria_15">Darío <em>Carvajal</em></h3><p data-e="galeria_16">Lo recibe en la oficina, estudia su caso a fondo y le explica paso a paso qué se puede hacer.</p><a class="btn gold" data-e="galeria_17" href="#nosotros">Conocer al equipo</a></div></div>
+<div class="slide" data-i="3"><div class="bg" style="background-image:url(img/mileidi.jpg)"></div><img data-e="galeria_18" src="img/mileidi.jpg" alt=""><div class="txt"><small data-e="galeria_19">04 / 04 · Socia fundadora</small><h3 data-e="galeria_20">Mileidi <em>Rivera</em></h3><p data-e="galeria_21">Escucha cada historia con paciencia y lo mantiene al tanto de cada novedad de su proceso.</p><a class="btn gold" data-e="galeria_22" href="#areas">Ver las áreas</a></div></div>
 </div>
 <div class="thumbs" id="thumbs">
 <button type="button" class="on"><img src="img/equipo_oficina.jpg" alt=""><span data-e="galeria_23">Nuestra oficina</span><i></i></button>
@@ -927,7 +928,7 @@ form.card label[for="fMsg"] textarea{flex:1;min-height:110px}
 <div class="mhead"><h3 data-e="modal_resena_01">Cuéntenos cómo le fue</h3><button aria-label="Cerrar" class="x" id="closeRev" type="button">×</button></div>
 <div class="lbl"><span data-e="modal_resena_03">Su calificación</span><div class="pick" id="pick"></div></div>
 <label for="rNombre"><span data-e="modal_resena_06">Su nombre (así aparecerá)</span><input data-e="modal_resena_07" id="rNombre" placeholder="Ej.: Juan B." required=""/></label>
-<label for="rTema"><span data-e="modal_resena_08">¿Qué le ayudamos a resolver?</span><select id="rTema"><option>Insolvencia</option><option>Familia</option><option>Civil</option><option>Laboral</option><option>Tránsito</option><option>Pensiones</option><option>Penal</option><option>Recuperación de cartera</option><option>Otro</option></select></label>
+<label for="rTema"><span data-e="modal_resena_08">¿Qué le ayudamos a resolver?</span><select id="rTema"><option>Insolvencia</option><option>Familia</option><option>Civil</option><option>Laboral</option><option>Tránsito</option><option>Pensiones</option><option>Penal</option><option>Recuperación de cartera</option><option>Contractual</option><option>Administrativo</option><option>Otro</option></select></label>
 <label for="rTxt"><span data-e="modal_resena_09">Su opinión</span><textarea id="rTxt" maxlength="600" required="" rows="4"></textarea></label>
 <label class="consent"><input required="" type="checkbox"/><span data-e="modal_resena_04">Autorizo que publiquen mi nombre y mi opinión en esta página, según la <a href="politica-datos.html" target="_blank">política de datos</a>. No incluyan datos de mi proceso.</span></label>
 <button class="btn gold" data-e="modal_resena_05" type="submit">Enviar reseña</button>
@@ -1165,7 +1166,7 @@ window.CR_INICIAR=function(L){
     catch(_){aviso($("#waitOk"),false,FALLO)}b.disabled=false;});
 
   /* ---- CONTACTO */
-  const temas=(L.temas&&L.temas.length)?L.temas:["Insolvencia","Familia","Civil","Laboral","Recuperación de cartera","Tránsito","Pensiones","Penal","Otro"];
+  const temas=(L.temas&&L.temas.length)?L.temas:["Insolvencia","Familia","Civil","Laboral","Recuperación de cartera","Contractual","Tránsito","Administrativo","Pensiones","Penal","Otro"];
   $("#topics").innerHTML=temas.map((t,i)=>`<button type="button" class="chip" data-v="${t}" aria-pressed="${i===0}">${t}</button>`).join("");
   function setTopic(t){$$("#topics .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.v===t||(!temas.includes(t)&&c.dataset.v==="Otro")))}
   $$("#topics .chip").forEach(c=>c.onclick=()=>setTopic(c.dataset.v));
