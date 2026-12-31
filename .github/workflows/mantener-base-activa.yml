@@ -1,33 +1,51 @@
-# Mantiene activa la base de datos del sitio (Supabase gratuito se pausa tras 7 días sin uso).
-# Cada 3 días hace UNA consulta de solo lectura. No escribe ni borra nada.
+# Mantiene activa la base de datos del sitio (Supabase gratuito se pausa tras 7 días con POCA actividad).
+# 28/12/2026: una sola consulta cada 3 días no fue suficiente y la base se pausó.
+# Ahora hace una tanda de consultas de solo lectura 4 veces al día. No escribe ni borra nada en la base.
 # Usa la misma llave pública que ya usa la página (cms.js).
 name: Mantener activa la base del sitio
 
 on:
   schedule:
-    - cron: "17 13 */3 * *"   # cada 3 días, 8:17 a. m. hora de Colombia
+    - cron: "23 1,7,13,19 * * *"   # 8:23 p. m., 2:23 a. m., 8:23 a. m. y 2:23 p. m. hora de Colombia
   workflow_dispatch: {}
 
 permissions:
   contents: read
+  actions: write   # solo para el último paso: que GitHub no apague esta tarea a los 60 días sin cambios
+
+concurrency:
+  group: mantener-base-activa
 
 jobs:
   consultar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Consulta de solo lectura
+      - name: Consultas de solo lectura
         env:
           URL: https://sivyucfhpqxhvaavfgpf.supabase.co
           KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpdnl1Y2ZocHF4aHZhYXZmZ3BmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3NDg5MTAsImV4cCI6MjExMDMyNDkxMH0.9XbxWiCaECnqhJOVeGb4r-uVPrlezDwx5xaw7YhR0KY
         run: |
-          for i in 1 2 3; do
-            code=$(curl -s -o respuesta.json -w "%{http_code}" \
-              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
-              "$URL/rest/v1/web_contenido?select=clave&limit=1")
-            echo "Intento $i: respuesta $code"
-            if [ "$code" = "200" ]; then echo "Base activa."; exit 0; fi
-            sleep 20
+          consultar() {
+            curl -s -m 20 -o /dev/null -w "%{http_code}" \
+              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" "$URL/rest/v1/$1" || true
+          }
+          bien=0
+          for i in $(seq 1 10); do
+            a=$(consultar "web_contenido?select=clave&limit=$i")
+            b=$(consultar "web_resenas?select=nombre&estado=eq.publicada&limit=$i")
+            echo "Vuelta $i: contenido $a, reseñas $b"
+            [ "$a" = "200" ] && bien=$((bien+1))
+            sleep 5
           done
-          echo "La base no respondió. Revise Supabase (puede estar pausada)."
-          exit 1
+          echo "Consultas buenas: $bien de 10"
+          if [ "$bien" -eq 0 ]; then
+            echo "::error::La base del sitio no respondió: puede estar pausada. Reactívela en https://supabase.com/dashboard/project/sivyucfhpqxhvaavfgpf"
+            exit 1
+          fi
+
+      - name: Mantener encendida esta tarea en GitHub
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/mantener-base-activa.yml/enable" || echo "No se pudo renovar; no afecta la base."
